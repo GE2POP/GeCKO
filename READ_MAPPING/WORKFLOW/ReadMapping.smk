@@ -263,7 +263,7 @@ rule MarkDuplicates_Bams:
         bams_dir+"/{base}_markedDup.bam"
     output:
         MD_bam = temp(bams_dir+"/{base}_rmDup.bam"),
-        metrics = bams_reports_dir+"/DUPLICATES_TMP/{base}.bam.metrics"
+        metrics = temp(bams_reports_dir+"/{base}_rmDup.metrics.tmp")
     singularity:
         GeCKO_image
     params:
@@ -329,9 +329,8 @@ rule Summarize_BamsReadsCount:
         GeCKO_image
     threads: default_threads
     shell:
-        "{scripts_dir}/summarize_stats.sh --stats_folder {bams_stats_reports_dir} --bams_folder {bams_dir} --rmdup {rm_dup} --umi {dedupUMI} --output {output};"
-        "rm -rf {bams_reports_dir}/DUPLICATES_TMP"
-
+        "{scripts_dir}/summarize_stats.sh --stats_folder {bams_stats_reports_dir} --bams_folder {bams_dir} --rmdup {rm_dup} --umi {dedupUMI} --output {output}"
+        
 
 rule MultiQC_Bams:
     input:
